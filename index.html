@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cafeteria System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <img src="Cafe shop logo design coffee company logo - Made with PosterMyWall.png" alt="Cafeteria Logo" width="290">
+  </div>
+
+  <!-- Welcome Page -->
+  <div class="box" id="welcomePage">
+    <h1>Welcome</h1>
+    <button class="login-btn" onclick="showPage('loginPage')">Login</button>
+    <button class="signup-btn" onclick="showPage('signupPage')">Sign Up</button>
+  </div>
+
+  <!-- Login Page -->
+  <div class="container" id="loginPage" style="display:none;">
+    <h2>Login</h2>
+
+    <form id="loginForm">
+      <input type="email" id="loginEmail" placeholder="Email" required>
+      <input type="password" id="loginPassword" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+
+    <p><a href="#" onclick="showPage('welcomePage')">⬅ Back</a></p>
+    <p id="loginMsg"></p>
+  </div>
+
+  <!-- Signup Page -->
+  <div class="container" id="signupPage" style="display:none;">
+    <h2>Sign Up</h2>
+
+    <form id="signupForm">
+      <input type="text" id="fname" placeholder="First Name" required>
+      <input type="text" id="lname" placeholder="Last Name" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Sign Up</button>
+    </form>
+
+    <p><a href="#" onclick="showPage('welcomePage')">⬅ Back</a></p>
+    <p id="signupMsg"></p>
+  </div>
+
+<script>
+
+// 🔁 Switch pages
+function showPage(pageId) {
+  document.getElementById("welcomePage").style.display = "none";
+  document.getElementById("loginPage").style.display = "none";
+  document.getElementById("signupPage").style.display = "none";
+  document.getElementById(pageId).style.display = "flex";
+}
+
+
+// ================= SIGNUP =================
+document.getElementById("signupForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("fname").value + " " + document.getElementById("lname").value;
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  fetch("http://localhost:3000/signup", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ name, email, password })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.status === "success") {
+      document.getElementById("signupMsg").innerText = "✅ Signup successful! Now login.";
+    } else {
+      document.getElementById("signupMsg").innerText = "❌ Error or user already exists";
+    }
+  });
+});
+
+
+// ================= LOGIN =================
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
+
+  fetch("http://localhost:3000/login", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ email, password })
+  })
+  .then(res => res.json())
+  .then(data => {
+
+    // 🔴 ADMIN LOGIN
+    if (data.status === "admin") {
+      localStorage.setItem("isAdmin", "true");
+      window.location.href = "admin.html";
+    }
+
+    // 🟢 USER LOGIN
+    else if (data.status === "user") {
+      localStorage.setItem("isLoggedIn", "true");
+      window.location.href = "home.html";
+    }
+
+    // ❌ INVALID
+    else {
+      document.getElementById("loginMsg").innerText = "❌ Invalid credentials";
+    }
+
+  });
+});
+
+</script>
+
+</body>
+</html>

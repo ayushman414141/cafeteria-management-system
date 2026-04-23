@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Order</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .order-box {
+      background: #fff;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container-page">
+    <h1>Order Tracking</h1>
+
+    <div id="orders"></div>
+
+    <button class="back-btn" onclick="window.location.href='home.html'">⬅ Back</button>
+  </div>
+
+<script>
+
+function loadOrders() {
+  fetch("http://localhost:3000/orders")
+    .then(res => res.json())
+    .then(data => {
+
+      const container = document.getElementById("orders");
+      container.innerHTML = "";
+
+      if (data.length === 0) {
+        container.innerHTML = "<p>No orders found</p>";
+        return;
+      }
+
+      data.forEach(order => {
+
+        // 🔥 AUTO DELETE IF DELIVERED
+        if (order.status === "Delivered") {
+          fetch(`http://localhost:3000/delete-order/${order.id}`, {
+            method: "DELETE"
+          });
+          return;
+        }
+
+        let div = document.createElement("div");
+        div.classList.add("order-box");
+
+        let itemsList = "";
+
+        order.items.forEach(item => {
+          itemsList += `<li>${item.name} - ₹${item.price}</li>`;
+        });
+
+        div.innerHTML = `
+          <h3>Order #${order.id}</h3>
+          <p>Status: <b>${order.status}</b></p>
+          <ul>${itemsList}</ul>
+          <p><strong>Total: ₹${order.total}</strong></p>
+        `;
+
+        container.appendChild(div);
+      });
+
+    })
+    .catch(err => {
+      console.log(err);
+      document.getElementById("orders").innerHTML = "Error loading orders";
+    });
+}
+
+// 🔄 Auto refresh every 3 seconds
+setInterval(loadOrders, 3000);
+
+// Load first time
+loadOrders();
+
+</script>
+
+</body>
+</html>

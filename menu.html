@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Menu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="menu-container">
+    <h1>🍽 Our Menu</h1>
+
+    <div class="menu-grid">
+        <!-- ITEM 1 -->
+        <div class="menu-item">
+            <span class="food-emoji">🍕</span>
+            <div class="food-name">Pizza</div>
+            <div class="food-price">₹120</div>
+            <button class="add-btn">Add</button>
+        </div>
+        <!-- ITEM 2 -->
+        <div class="menu-item">
+            <span class="food-emoji">🥪</span>
+            <div class="food-name">Sandwich</div>
+            <div class="food-price">₹60</div>
+            <button class="add-btn">Add</button>
+        </div>
+        <!-- ITEM 3 -->
+        <div class="menu-item">
+            <span class="food-emoji">☕</span>
+            <div class="food-name">Coffee</div>
+            <div class="food-price">₹30</div>
+            <button class="add-btn">Add</button>
+        </div>
+        <!-- ITEM 4 -->
+        <div class="menu-item">
+            <span class="food-emoji">🍰</span>
+            <div class="food-name">Pastry</div>
+            <div class="food-price">₹50</div>
+            <button class="add-btn">Add</button>
+        </div>
+        <!-- ITEM 5 -->
+        <div class="menu-item">
+            <span class="food-emoji">🥤</span>
+            <div class="food-name">Cold Drink</div>
+            <div class="food-price">₹40</div>
+            <button class="add-btn">Add</button>
+        </div>
+        <!-- ITEM 6 -->
+        <div class="menu-item">
+            <span class="food-emoji">🌮</span>
+            <div class="food-name">Nachos</div>
+            <div class="food-price">₹70</div>
+            <button class="add-btn">Add</button>
+        </div>
+        <!-- ITEM 7 -->
+        <div class="menu-item">
+            <span class="food-emoji">🍔</span>
+            <div class="food-name">Burger</div>
+            <div class="food-price">₹90</div>
+            <button class="add-btn">Add</button>
+        </div>
+        <!-- ITEM 8 -->
+        <div class="menu-item">
+            <span class="food-emoji">🍟</span>
+            <div class="food-name">Fries</div>
+            <div class="food-price">₹55</div>
+            <button class="add-btn">Add</button>
+        </div>
+    </div>
+
+   
+
+    <a href="home.html" class="btn">⬅ Back to Home</a>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const buttons = document.querySelectorAll('.add-btn');
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const itemName = btn.parentElement.querySelector('.food-name').innerText;
+            const priceText = btn.parentElement.querySelector('.food-price').innerText;
+            const price = parseInt(priceText.replace('₹',''));
+
+            // Get existing order from localStorage
+            let order = JSON.parse(localStorage.getItem("order")) || [];
+
+            // Add new item
+            order.push({name: itemName, price: price});
+
+            // Save back to localStorage
+            localStorage.setItem("order", JSON.stringify(order));
+
+            alert(`${itemName} added to your order!`);
+        });
+    });
+});
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Order</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="order-container">
+    <h1>Your Order</h1>
+
+    <ul id="order-list" class="order-list">
+      <!-- Items will appear here -->
+    </ul>
+
+    <h2>Total: ₹<span id="total">0</span></h2>
+
+    <button class="confirm-btn" onclick="confirmOrder()">✔ Confirm Order</button>
+    <button class="cancel-btn" onclick="cancelOrder()">✖ Cancel Order</button>
+    <button class="back-btn" onclick="goBack()">← Back</button>
+  </div>
+
+<script>
+// Load order from localStorage
+let order = JSON.parse(localStorage.getItem("order")) || [];
+let total = 0;
+
+// Display items
+function loadOrder() {
+  const list = document.getElementById("order-list");
+  list.innerHTML = "";
+  total = 0;
+
+  order.forEach((item, index) => {
+    total += item.price;
+
+    let li = document.createElement("li");
+    li.innerHTML = `
+      ${item.name} - ₹${item.price}
+      <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+    `;
+    list.appendChild(li);
+  });
+
+  document.getElementById("total").innerText = total;
+}
+
+// Remove an item
+function removeItem(index) {
+  order.splice(index, 1);
+  localStorage.setItem("order", JSON.stringify(order));
+  loadOrder();
+}
+
+// ✅ UPDATED: Send order to backend
+function confirmOrder() {
+
+  if (order.length === 0) {
+    alert("Your order is empty!");
+    return;
+  }
+
+  fetch("http://localhost:3000/place-order", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      order: order,
+      total: total
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.status === "success") {
+      alert("Order Confirmed!");
+
+      order = [];
+      localStorage.setItem("order", JSON.stringify(order));
+      loadOrder();
+    } else {
+      alert("Error placing order");
+    }
+  })
+  .catch(err => {
+    console.log(err);
+    alert("Server error");
+  });
+}
+
+// Cancel order
+function cancelOrder() {
+  alert("Order Cancelled!");
+  order = [];
+  localStorage.setItem("order", JSON.stringify(order));
+  loadOrder();
+}
+
+// Go back
+function goBack() {
+  window.location.href = "menu.html";
+}
+
+loadOrder();
+</script>
+
+</body>
+</html>

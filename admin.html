@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Panel</title>
+
+<script>
+if (!localStorage.getItem("isAdmin")) {
+  window.location.href = "index.html";
+}
+</script>
+
+<style>
+.order-box {
+  border: 1px solid #ccc;
+  padding: 15px;
+  margin: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Admin Panel</h1>
+<button onclick="logout()">Logout</button>
+
+<div id="orders"></div>
+
+<script>
+
+function loadOrders() {
+  fetch("http://localhost:3000/orders")
+    .then(res => res.json())
+    .then(data => {
+
+      const container = document.getElementById("orders");
+      container.innerHTML = "";
+
+      data.forEach(order => {
+
+        let div = document.createElement("div");
+
+        let items = "";
+        order.items.forEach(i => {
+          items += `<li>${i.name} - ₹${i.price}</li>`;
+        });
+
+        div.innerHTML = `
+          <h3>Order #${order.id}</h3>
+          <p>Status: ${order.status}</p>
+          <ul>${items}</ul>
+
+          <button onclick="updateStatus(${order.id}, 'Preparing')">Preparing</button>
+          <button onclick="updateStatus(${order.id}, 'Cooking')">Cooking</button>
+          <button onclick="updateStatus(${order.id}, 'Delivered')">Delivered</button>
+        `;
+
+        container.appendChild(div);
+      });
+    });
+}
+
+function updateStatus(id, status) {
+  fetch("http://localhost:3000/update-status", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ id, status })
+  })
+  .then(() => loadOrders());
+}
+
+function logout() {
+  localStorage.removeItem("isAdmin");
+  window.location.href = "index.html";
+}
+
+setInterval(loadOrders, 3000);
+loadOrders();
+
+</script>
+
+</body>
+</html>

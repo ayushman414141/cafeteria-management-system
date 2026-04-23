@@ -1,0 +1,190 @@
+/* UNIVERSAL */
+body {
+  margin: 0;
+  font-family: 'Poppins', Arial, sans-serif;
+  background-image: url('background.png');
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* HEADER */
+.header {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.logo {
+  height: 85px;
+  width: 85px;
+  object-fit: contain;
+}
+
+.title {
+  color: white;
+  font-size: 28px;
+  font-weight: 700;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+/* BUTTONS (ALL GREEN THEME) */
+button, .btn {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  font-size: 18px;
+  background: #28a745;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: white;
+  transition: 0.2s ease-in-out;
+  text-decoration: none;
+  display: block;
+}
+
+button:hover, .btn:hover {
+  background: #1d7e34;
+  transform: scale(1.03);
+}
+
+/* MAIN BOXES */
+.box, .container, .home-container {
+  background: rgba(255, 255, 255, 0.92);
+  padding: 35px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+}
+
+/* INPUT */
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+}
+
+.hidden { display: none; }
+
+/* HOME PAGE */
+.tagline {
+  font-size: 18px;
+  font-style: italic;
+  color: #444;
+  margin-bottom: 25px;
+}
+
+/* MENU PAGE CARDS */
+/* MENU GRID LAYOUT */
+.menu-container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 40px auto;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+/* MENU ITEM CARD */
+.menu-item {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  text-align: center;
+  transition: 0.25s ease;
+}
+
+.menu-item:hover {
+  transform: scale(1.03);
+}
+
+/* Bigger emojis */
+.food-emoji {
+  font-size: 55px;
+  display: block;
+}
+
+/* Food name */
+.food-name {
+  font-size: 22px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+/* Price */
+.food-price {
+  font-size: 18px;
+  margin-top: 5px;
+  color: #28a745;
+  font-weight: bold;
+}
+
+/* Add button */
+.add-btn {
+  margin-top: 15px;
+  background: #28a745;
+  width: 220px;
+  padding: 10px;
+  border-radius: 16px;
+  color: white;
+  font-size: 18px;
+  border: none;
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  background: #1d2c7e;
+}
+
+/* order */
+.order-container {
+  width: 450px;
+  margin: 50px auto;
+  padding: 25px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+.order-list li {
+  font-size: 20px;
+  margin: 12px 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.remove-btn {
+  background: #dc3545;
+  color: white;
+  padding: 4px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.confirm-btn, .cancel-btn, .back-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  margin-top: 12px;
+  color: white;
+  cursor: pointer;
+}
+
+.confirm-btn { background-color: #28a745; }
+.cancel-btn { background-color: #ff3333; }
+.back-btn { background-color: #007bff; }

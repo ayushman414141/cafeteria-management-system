@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Cafeteria System</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- 🔒 PROTECT PAGE -->
+  <script>
+    if (!localStorage.getItem("isLoggedIn")) {
+      window.location.href = "index.html";
+    }
+  </script>
+</head>
+
+<body>
+
+  <!-- 🔴 LOGOUT BUTTON -->
+  <button onclick="logout()" style="position:absolute; top:20px; right:20px;">
+    🚪 Logout
+  </button>
+
+  <div class="home-container">
+    <h1>Welcome to Cafeteria Management System</h1>
+    <p class="tagline">Smart bites, powered by bytes.</p>
+
+    <div class="home-buttons">
+        <a href="menu.html" class="btn">🍔 View Menu</a>
+        <a href="order.html" class="btn">🛒 Place Order</a>
+        <a href="track.html" class="btn">📦 Track Order</a>
+        <a href="contact.html" class="btn">📞 Contact Us</a>
+    </div>
+  </div>
+
+<script>
+
+// 🔓 LOGOUT FUNCTION
+function logout() {
+  localStorage.removeItem("isLoggedIn"); // remove session
+  window.location.href = "index.html";   // go to login
+}
+
+</script>
+
+</body>
+</html>
